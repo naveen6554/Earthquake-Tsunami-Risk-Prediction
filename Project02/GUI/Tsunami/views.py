@@ -26,7 +26,7 @@ def tsunami(request):
             'Global Earthquake-Tsunami Risk Assessment Dataset',
             'earthquake_data_tsunami.csv'
         )
-        data = pd.read_csv("C:\\Users\\nk568\\OneDrive\\Desktop\\Project02\\Global Earthquake-Tsunami Risk Assessment Dataset\\earthquake_data_tsunami.csv")
+        data = pd.read_csv("dataset.csv")
 
         X = data.drop('tsunami', axis=1)
         y = data['tsunami']
