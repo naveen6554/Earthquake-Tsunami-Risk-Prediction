@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoGuard | New Registration</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+        }
+
+        .signup-card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .title-accent {
+            font-family: 'Orbitron', sans-serif;
+            color: #00f2ff;
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+        }
+
+        .form-control {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white !important;
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .form-control:focus {
+            background: rgba(0, 0, 0, 0.4);
+            border-color: #00f2ff;
+            box-shadow: none;
+        }
+
+        .input-icon-wrapper {
+            position: relative;
+        }
+
+        .toggle-eye {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #64748b;
+        }
+
+        .btn-register {
+            background: linear-gradient(90deg, #00f2ff, #0ea5e9);
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-register:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .alert {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid #10b981;
+            color: #34d399;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="signup-card">
+                <div class="text-center mb-4">
+                    <i class="bi bi-person-plus fs-1 text-info"></i>
+                    <h2 class="title-accent mt-2">ENROLL SYSTEM</h2>
+                    <p class="text-muted small">Join the Global Seismic Response Network</p>
+                </div>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <input type="text" name="username" class="form-control" placeholder="Create Username" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <input type="email" name="email" class="form-control" placeholder="Active Email Address" required>
+                    </div>
+
+                    <div class="mb-3 input-icon-wrapper">
+                        <input type="password" id="p1" name="password1" class="form-control" placeholder="Security Password" required>
+                        <i class="bi bi-eye toggle-eye" onclick="toggleView('p1')"></i>
+                    </div>
+
+                    <div class="mb-4 input-icon-wrapper">
+                        <input type="password" id="p2" name="password2" class="form-control" placeholder="Confirm Password" required>
+                        <i class="bi bi-eye toggle-eye" onclick="toggleView('p2')"></i>
+                    </div>
+
+                    <button type="submit" class="btn btn-info w-100 btn-register text-dark font-monospace">
+                        CONFIRM ENROLLMENT
+                    </button>
+                </form>
+
+                <div class="text-center mt-4">
+                    <span class="text-secondary small">Already authenticated?</span>
+                    <a href="{% url 'login' %}" class="text-info text-decoration-none small fw-bold"> LOGIN</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function toggleView(id) {
+        const input = document.getElementById(id);
+        const icon = input.nextElementSibling;
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.replace("bi-eye", "bi-eye-slash");
+        } else {
+            input.type = "password";
+            icon.classList.replace("bi-eye-slash", "bi-eye");
+        }
+    }
+</script>
+
+</body>
+</html>
